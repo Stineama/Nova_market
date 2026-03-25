@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaShop Signup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { boxShadow: { soft: "0 10px 30px rgba(15,23,42,.08)" } } } }</script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur"><div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"><a href="index.html" class="text-2xl font-bold tracking-tight">Nova<span class="text-teal-600">Shop</span></a><a href="login.html" class="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold shadow-sm">Login</a></div></header><main class="mx-auto flex min-h-[calc(100vh-81px)] max-w-7xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8"><div class="reveal w-full max-w-lg rounded-[2rem] bg-white p-8 shadow-soft ring-1 ring-slate-200"><h1 class="text-3xl font-bold tracking-tight">Create Your Account</h1><form id="signupForm" class="mt-8 grid gap-4"><input id="signupName" type="text" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm" placeholder="Enter your full name"/><div class="grid gap-4 sm:grid-cols-2"><input id="signupEmail" type="email" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm" placeholder="Enter your email"/><input id="signupPhone" type="tel" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm" placeholder="Enter your phone"/></div><div class="grid gap-4 sm:grid-cols-2"><div class="relative"><input id="signupPassword" type="password" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 text-sm" placeholder="Create a password"/><button type="button" id="toggleSignupPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-slate-500">👁</button></div><div class="relative"><input id="signupConfirmPassword" type="password" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 text-sm" placeholder="Confirm your password"/><button type="button" id="toggleSignupConfirmPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-slate-500">👁</button></div></div><button type="submit" class="mt-2 w-full rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white">Create Account</button></form></div></main>
+  <script src="products.js"></script>
+  <script src="common.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

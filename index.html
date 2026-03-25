@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaShop V Next</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: { boxShadow: { soft: "0 10px 30px rgba(15,23,42,.08)" } },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900">
+    <header
+      id="siteHeader"
+      class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md transition-transform duration-300"
+    >
+      <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between gap-2 md:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button
+              id="menuBtn"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-xl shadow-sm md:hidden"
+            >
+              ☰
+            </button>
+            <a
+              href="index.html"
+              class="text-xl font-bold tracking-tight sm:text-2xl"
+              >Nova<span class="text-teal-600">Shop</span></a
+            >
+          </div>
+          <div class="hidden flex-1 px-4 md:block">
+            <div class="relative mx-auto max-w-2xl">
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Search products..."
+                class="w-full rounded-full border border-slate-200 bg-slate-100 px-5 py-3 pr-12 text-sm shadow-sm outline-none"
+              />
+              <span
+                class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+                ><i
+                  class="fa-solid fa-magnifying-glass"
+                  style="color: rgb(99, 230, 190)"
+                ></i
+              ></span>
+            </div>
+          </div>
+          <div class="hidden items-center gap-3 md:flex">
+            <a
+              href="favourites.html"
+              class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium shadow-sm"
+              ><i class="fa-solid fa-heart" style="color: rgb(255, 30, 10)"></i>
+              Saved
+              <span
+                id="favCount"
+                class="ml-2 inline-flex min-w-[24px] items-center justify-center rounded-full bg-slate-900 px-2 py-0.5 text-xs font-semibold text-white"
+                >0</span
+              ></a
+            >
+            <a
+              id="navLogin"
+              href="login.html"
+              class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium shadow-sm"
+              >Login</a
+            ><button
+              id="navLogout"
+              onclick="logoutUser()"
+              class="hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium shadow-sm"
+            >
+              Logout
+            </button>
+            <a
+              href="cart.html"
+              class="rounded-full bg-teal-600 px-4 py-2 text-sm font-medium text-white shadow-sm"
+              ><i
+                class="fa-solid fa-cart-shopping"
+                style="color: rgb(255, 255, 255)"
+              ></i>
+              Cart
+              <span
+                id="cartCount"
+                class="ml-2 inline-flex min-w-[24px] items-center justify-center rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-teal-700"
+                >0</span
+              ></a
+            >
+          </div>
+          <div class="flex flex-1 items-center justify-end gap-2 md:hidden">
+            <div class="relative max-w-[140px] flex-1">
+              <input
+                id="mobileSearchInput"
+                type="text"
+                placeholder="Search..."
+                class="w-full rounded-full border border-slate-200 bg-white px-4 py-2.5 pr-9 text-sm shadow-sm outline-none"
+              />
+              <span
+                class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"
+                ><i
+                  class="fa-solid fa-magnifying-glass"
+                  style="color: rgb(13, 148, 36)"
+                ></i
+              ></span>
+            </div>
+            <a
+              href="favourites.html"
+              class="inline-flex h-10 min-w-[42px] items-center justify-center rounded-full border border-slate-200 bg-white px-3 text-sm font-medium shadow-sm"
+              ><i class="fa-solid fa-heart" style="color: rgb(255, 30, 10)"></i>
+              <span id="favCountMobile" class="ml-1">0</span></a
+            >
+            <a
+              href="cart.html"
+              class="inline-flex h-10 min-w-[42px] items-center justify-center rounded-full bg-teal-600 px-3 text-sm font-medium text-white shadow-sm"
+              ><i
+                class="fa-solid fa-cart-shopping"
+                style="color: rgb(255, 255, 255)"
+              ></i>
+              <span id="cartCountMobileHeader" class="ml-1">0</span></a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="overlay"
+      class="fixed inset-0 z-40 hidden bg-slate-900/30 opacity-0 backdrop-blur-sm transition duration-300"
+    ></div>
+    <aside
+      id="drawer"
+      class="fixed left-0 top-0 z-50 flex h-full w-72 -translate-x-full flex-col justify-between bg-white p-6 shadow-2xl transition-all duration-300 ease-in-out"
+    >
+      <div>
+        <div class="mb-6 flex items-center justify-between">
+          <h2 class="text-lg font-bold">Menu</h2>
+          <button id="closeMenu" class="text-lg">✕</button>
+        </div>
+        <nav class="space-y-3 text-sm">
+          <a
+            href="index.html"
+            class="block rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-slate-100"
+            >🏠 Home</a
+          >
+          <a
+            href="index.html#products"
+            class="block rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-slate-100"
+            >🛍 Shop</a
+          >
+          <a
+            href="favourites.html"
+            class="block rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-slate-100"
+            ><i class="fa-solid fa-heart" style="color: rgb(255, 30, 10)"></i>
+            Favourites</a
+          >
+          <a
+            href="cart.html"
+            class="block rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-slate-100"
+            ><i
+              class="fa-solid fa-cart-shopping"
+              style="color: rgb(255, 255, 255)"
+            ></i>
+            Cart</a
+          >
+        </nav>
+        <div class="mt-6 border-t pt-4">
+          <p class="mb-3 text-xs text-slate-500">Categories</p>
+          <div class="space-y-2 text-sm">
+            <button
+              class="drawer-category block w-full rounded-xl px-3 py-2 text-left hover:bg-slate-100"
+              data-category="all"
+            >
+              All Products
+            </button>
+            <button
+              class="drawer-category block w-full rounded-xl px-3 py-2 text-left hover:bg-slate-100"
+              data-category="Audio"
+            >
+              Audio
+            </button>
+            <button
+              class="drawer-category block w-full rounded-xl px-3 py-2 text-left hover:bg-slate-100"
+              data-category="Home"
+            >
+              Home
+            </button>
+            <button
+              class="drawer-category block w-full rounded-xl px-3 py-2 text-left hover:bg-slate-100"
+              data-category="Bags"
+            >
+              Bags
+            </button>
+            <button
+              class="drawer-category block w-full rounded-xl px-3 py-2 text-left hover:bg-slate-100"
+              data-category="Wearables"
+            >
+              Wearables
+            </button>
+            <button
+              class="drawer-category block w-full rounded-xl px-3 py-2 text-left hover:bg-slate-100"
+              data-category="Fashion"
+            >
+              Fashion
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="authSection" class="space-y-3 pt-6"></div>
+    </aside>
+
+    <section class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-[280px_1fr] items-stretch">
+        <aside class="hidden lg:block reveal h-full">
+          <div
+            class="h-full overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-slate-200 flex flex-col"
+          >
+            <div
+              class="bg-gradient-to-r from-teal-700 to-slate-900 px-6 py-5 text-white"
+            >
+              <p class="text-xs uppercase tracking-[0.18em] text-teal-100">
+                Browse by category
+              </p>
+              <h2 class="mt-2 text-2xl font-bold">Find what fits fast</h2>
+            </div>
+            <div class="flex h-full flex-col p-5">
+              <div class="space-y-2">
+                <button
+                  class="category-btn block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium transition hover:bg-slate-100"
+                  data-category="all"
+                >
+                  All Products
+                </button>
+                <button
+                  class="category-btn block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium transition hover:bg-slate-100"
+                  data-category="Audio"
+                >
+                  Audio
+                </button>
+                <button
+                  class="category-btn block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium transition hover:bg-slate-100"
+                  data-category="Home"
+                >
+                  Home
+                </button>
+                <button
+                  class="category-btn block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium transition hover:bg-slate-100"
+                  data-category="Fashion"
+                >
+                  Fashion
+                </button>
+                <button
+                  class="category-btn block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium transition hover:bg-slate-100"
+                  data-category="Bags"
+                >
+                  Bags
+                </button>
+                <button
+                  class="category-btn block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium transition hover:bg-slate-100"
+                  data-category="Wearables"
+                >
+                  Wearables
+                </button>
+              </div>
+              <div class="mt-5 rounded-[1.5rem] bg-slate-50 p-4">
+                <p class="text-sm font-semibold">Quick filters</p>
+                <p class="mt-1 text-sm text-slate-500">
+                  Choose a category and jump directly to the product section.
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="reveal h-full">
+          <div
+            class="relative h-[600px] overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-slate-200"
+          >
+            <div
+              id="heroSlider"
+              class="flex h-[600px] transition-transform duration-700 ease-in-out"
+            >
+              <div class="relative min-w-full">
+                <img
+                  src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1800&q=80"
+                  class="h-full w-full object-cover"
+                  alt="slide 1"
+                />
+              </div>
+              <div class="relative min-w-full">
+                <img
+                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1800&q=80"
+                  class="h-full w-full object-cover"
+                  alt="slide 2"
+                />
+              </div>
+              <div class="relative min-w-full">
+                <img
+                  src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=80"
+                  class="h-full w-full object-cover"
+                  alt="slide 3"
+                />
+              </div>
+              <div class="relative min-w-full">
+                <img
+                  src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=1800&q=80"
+                  class="h-full w-full object-cover"
+                  alt="slide 4"
+                />
+              </div>
+              <div class="relative min-w-full">
+                <img
+                  src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1800&q=80"
+                  class="h-full w-full object-cover"
+                  alt="slide 5"
+                />
+              </div>
+            </div>
+
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-teal-900/45 to-slate-900/20"
+            ></div>
+
+            <div class="absolute inset-0 flex items-end p-6 md:p-10">
+              <div class="max-w-md text-white">
+                <span
+                  class="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] backdrop-blur"
+                >
+                  Discover your perfect space
+                </span>
+                <h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+                  A cleaner homepage with stronger visual appeal
+                </h1>
+                <p
+                  class="mt-4 max-w-md text-sm leading-7 text-slate-100 sm:text-base"
+                >
+                  Less text noise, richer imagery, faster browsing, and a more
+                  attractive shopping first impression.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href="#products"
+                    class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900"
+                  >
+                    Shop Now
+                  </a>
+                  <a
+                    href="favourites.html"
+                    class="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white backdrop-blur"
+                  >
+                    Saved Items
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <main
+      id="products"
+      class="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8"
+    >
+      <div
+        class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between reveal"
+      >
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+            Best Selling Products
+          </h2>
+          <p class="mt-1 text-sm text-slate-500">
+            Browse top picks with clearer interactions and cleaner product
+            cards.
+          </p>
+        </div>
+        <p id="resultCount" class="text-sm text-slate-500"></p>
+      </div>
+      <div
+        id="productGrid"
+        class="grid grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-5"
+      ></div>
+    </main>
+
+    <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div
+          class="reveal rounded-[1.75rem] bg-white p-5 shadow-soft ring-1 ring-slate-200"
+        >
+          <p class="text-sm font-semibold">Easy Shopping</p>
+          <p class="mt-1 text-sm text-slate-500">
+            Simple layout for fast product discovery.
+          </p>
+        </div>
+        <div
+          class="reveal rounded-[1.75rem] bg-white p-5 shadow-soft ring-1 ring-slate-200"
+        >
+          <p class="text-sm font-semibold">Free-Flow Search</p>
+          <p class="mt-1 text-sm text-slate-500">
+            Live filtering across product names and categories.
+          </p>
+        </div>
+        <div
+          class="reveal rounded-[1.75rem] bg-white p-5 shadow-soft ring-1 ring-slate-200"
+        >
+          <p class="text-sm font-semibold">24/7 Support</p>
+          <p class="mt-1 text-sm text-slate-500">
+            Reach support directly through WhatsApp.
+          </p>
+        </div>
+        <div
+          class="reveal rounded-[1.75rem] bg-white p-5 shadow-soft ring-1 ring-slate-200"
+        >
+          <p class="text-sm font-semibold">Smart Wishlist</p>
+          <p class="mt-1 text-sm text-slate-500">
+            Save now, revisit later, move to cart quickly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="bg-gradient-to-r from-teal-700 via-teal-800 to-slate-900 text-white reveal"
+    >
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="grid gap-8 md:grid-cols-2 md:items-center">
+          <div>
+            <h3 class="text-2xl font-bold tracking-tight">
+              Join our newsletter
+            </h3>
+            <p class="mt-2 max-w-md text-slate-200">
+              Get updates on new arrivals, offers, and featured marketplace
+              picks.
+            </p>
+          </div>
+          <form
+            class="flex flex-col gap-3 sm:flex-row"
+            onsubmit="
+              event.preventDefault();
+              alert('Subscribed successfully.');
+            "
+          >
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm text-white placeholder:text-slate-300 outline-none"
+            />
+            <button
+              type="submit"
+              class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+        <div class="mt-10 border-t border-white/10 pt-6 text-sm text-slate-200">
+          © 2026 NovaShop. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
